@@ -20,7 +20,7 @@ with col1:
     st.title("בונה קופסאות תרחיש")
     st.write("העלה קבצי תרחיש, בחר מספר עותקים, והורד את המסמך המוכן להדפסה.")
 with col2:
-    st.image("logo.png")
+    st.image("kitaktika_LOGO-02.png")
 
 uploaded = st.file_uploader(
     "קבצי תרחיש (.docx)",
