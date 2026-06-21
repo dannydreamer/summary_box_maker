@@ -6,8 +6,21 @@ from build_scenario_box_docx import build_doc
 
 st.set_page_config(page_title="בונה קופסאות תרחיש", page_icon="📄", layout="centered")
 
-st.title("בונה קופסאות תרחיש")
-st.write("העלה קבצי תרחיש, בחר מספר עותקים, והורד את המסמך המוכן להדפסה.")
+st.markdown("""
+<style>
+    html, body, [class*="css"] { direction: rtl; text-align: right; }
+    .stRadio > div { flex-direction: row-reverse; justify-content: flex-end; }
+    .stFileUploader, .stButton, .stDownloadButton { direction: rtl; }
+    h1, h2, h3, p, label { text-align: right; }
+</style>
+""", unsafe_allow_html=True)
+
+col1, col2 = st.columns([3, 1])
+with col1:
+    st.title("בונה קופסאות תרחיש")
+    st.write("העלה קבצי תרחיש, בחר מספר עותקים, והורד את המסמך המוכן להדפסה.")
+with col2:
+    st.image("logo.png")
 
 uploaded = st.file_uploader(
     "קבצי תרחיש (.docx)",
