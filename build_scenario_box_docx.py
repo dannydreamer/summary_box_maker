@@ -60,9 +60,9 @@ BLANK_LINE_PT = 6           # fixed small size for blank lines within the summar
 
 # ---- XML helpers -----------------------------------------------------------
 
-def fix_ellipsis(text):
-    """Append RLM after '...' so BiDi renders dots at the correct (end) position in RTL."""
-    return text.replace("...", "...‏")
+def fix_rtl_punctuation(text):
+    """Append RLM at end of line so all trailing punctuation stays anchored to RTL context."""
+    return text + "‏" if text.strip() else text
 
 
 def set_rtl(paragraph):
@@ -223,7 +223,7 @@ def add_box(doc, title, summary, box_height):
     set_rtl(p_title)
     set_no_space(p_title)
     p_title.paragraph_format.space_before = Pt(top_pad_pt)
-    run = p_title.add_run(fix_ellipsis(title))
+    run = p_title.add_run(fix_rtl_punctuation(title))
     run.bold = True
     run.underline = True
     set_run_size(run, title_pt)
@@ -245,7 +245,7 @@ def add_box(doc, title, summary, box_height):
         set_no_space(p)
         if idx >= center_from:
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = p.add_run(fix_ellipsis(line) if line.strip() else "")
+        run = p.add_run(fix_rtl_punctuation(line) if line.strip() else "")
         if line.strip():
             p.paragraph_format.space_after = Pt(PARA_SPACE_AFTER_PT)
             set_run_size(run, body_pt)
