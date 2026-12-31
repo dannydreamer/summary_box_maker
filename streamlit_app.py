@@ -29,6 +29,34 @@ uploaded = st.file_uploader(
     label_visibility="visible",
 )
 
+# ---- ordering: the list order is the scenario number --------------------------
+
+if "order" not in st.session_state:
+    st.session_state.order = []
+
+by_id = {f.file_id: f for f in uploaded}
+# drop removed files, keep existing order, append newly uploaded ones
+st.session_state.order = [i for i in st.session_state.order if i in by_id]
+st.session_state.order += [i for i in by_id if i not in st.session_state.order]
+order = st.session_state.order
+
+
+def move(idx, delta):
+    j = idx + delta
+    if 0 <= j < len(order):
+        order[idx], order[j] = order[j], order[idx]
+
+
+if order:
+    st.subheader("סדר התרחישים")
+    st.caption("המספר נקבע לפי הסדר ברשימה. השתמשו בחצים כדי לשנות.")
+    for idx, fid in enumerate(order):
+        c_name, c_up, c_down = st.columns([8, 1, 1])
+        c_name.markdown(f"**תרחיש {idx + 1}** — {by_id[fid].name}")
+        c_up.button("⬆", key=f"up_{fid}", on_click=move, args=(idx, -1), disabled=idx == 0)
+        c_down.button("⬇", key=f"down_{fid}", on_click=move, args=(idx, 1),
+                      disabled=idx == len(order) - 1)
+
 copies = st.radio(
     "עותקים לעמוד",
     options=[1, 2],
@@ -38,7 +66,7 @@ copies = st.radio(
 
 if st.button("בנה מסמך ◀", type="primary", disabled=not uploaded):
     output = io.BytesIO()
-    jobs = [(f, copies) for f in uploaded]
+    jobs = [(by_id[i], copies) for i in order]
     try:
         build_doc(output, jobs)
         output.seek(0)

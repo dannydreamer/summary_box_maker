@@ -275,7 +275,8 @@ def build_doc(output_path, jobs):
 
     for job_index, (path, copies) in enumerate(jobs):
         data = extract_scenario(path)
-        title = data["title"] or ""
+        name = data["title"] or ""
+        title = f"תרחיש {job_index + 1}: {name}" if name else f"תרחיש {job_index + 1}"
         summary = data["summary"] or ""
 
         box_height = BOX_H_DOUBLE if copies == 2 else BOX_H_SINGLE
