@@ -16,6 +16,9 @@ st.markdown("""
     .stButton button span[data-testid="stIconMaterial"] { font-size: 2rem; color: #1E2761; }
     .stButton button:disabled span[data-testid="stIconMaterial"] { color: #c5c9d6; }
     .stButton button:has(span[data-testid="stIconMaterial"]) { min-height: 2.8rem; border: 2px solid #1E2761; }
+    /* hide the empty label so the icon sits dead-center */
+    .stButton button:has(span[data-testid="stIconMaterial"]) div[data-testid="stMarkdownContainer"] { display: none; }
+    .stButton button:has(span[data-testid="stIconMaterial"]) { justify-content: center; padding: 0; width: 3.2rem; }
     .stButton button:disabled:has(span[data-testid="stIconMaterial"]) { border-color: #c5c9d6; }
 </style>
 """, unsafe_allow_html=True)
