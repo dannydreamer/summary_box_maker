@@ -12,6 +12,11 @@ st.markdown("""
     .stRadio > div { flex-direction: row-reverse; justify-content: flex-end; }
     .stFileUploader, .stButton, .stDownloadButton { direction: rtl; }
     h1, h2, h3, p, label { text-align: right; }
+    /* big, dark up/down arrows */
+    .stButton button span[data-testid="stIconMaterial"] { font-size: 2rem; color: #1E2761; }
+    .stButton button:disabled span[data-testid="stIconMaterial"] { color: #c5c9d6; }
+    .stButton button:has(span[data-testid="stIconMaterial"]) { min-height: 2.8rem; border: 2px solid #1E2761; }
+    .stButton button:disabled:has(span[data-testid="stIconMaterial"]) { border-color: #c5c9d6; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -53,9 +58,10 @@ if order:
     for idx, fid in enumerate(order):
         c_name, c_up, c_down = st.columns([8, 1, 1])
         c_name.markdown(f"**תרחיש {idx + 1}** — {by_id[fid].name}")
-        c_up.button("⬆", key=f"up_{fid}", on_click=move, args=(idx, -1), disabled=idx == 0)
-        c_down.button("⬇", key=f"down_{fid}", on_click=move, args=(idx, 1),
-                      disabled=idx == len(order) - 1)
+        c_up.button(" ", key=f"up_{fid}", icon=":material/arrow_upward:", on_click=move,
+                    args=(idx, -1), disabled=idx == 0, help="הזז למעלה")
+        c_down.button(" ", key=f"down_{fid}", icon=":material/arrow_downward:", on_click=move,
+                      args=(idx, 1), disabled=idx == len(order) - 1, help="הזז למטה")
 
 copies = st.radio(
     "עותקים לעמוד",
